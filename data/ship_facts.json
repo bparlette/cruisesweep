@@ -1,0 +1,869 @@
+{
+ "_note": "Ship facts cache. gt = gross tonnage, capacity = double-occupancy passengers, built/refurb = years. cc_rating = Cruise Critic overall rating, filled ONLY from an actual lookup (null = not yet looked up, never guessed). The sweep adds ships as encountered.",
+ "ships": {
+  "Adventure of the Seas": {
+   "built": 2001,
+   "capacity": 3084,
+   "cc_rating": null,
+   "gt": 137276,
+   "line": "Royal Caribbean",
+   "refurb": null
+  },
+  "Caribbean Princess": {
+   "built": 2004,
+   "capacity": 3140,
+   "cc_rating": null,
+   "gt": 112894,
+   "line": "Princess Cruises",
+   "refurb": null
+  },
+  "Carnival Breeze": {
+   "built": 2012,
+   "capacity": 3690,
+   "cc_rating": null,
+   "gt": 128052,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Carnival Celebration": {
+   "built": 2022,
+   "capacity": 5374,
+   "cc_rating": null,
+   "gt": 182800,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Carnival Conquest": {
+   "built": 2002,
+   "capacity": 2974,
+   "cc_rating": null,
+   "gt": 110000,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Carnival Dream": {
+   "built": 2009,
+   "capacity": 3646,
+   "cc_rating": null,
+   "gt": 128251,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Carnival Elation": {
+   "built": 1998,
+   "capacity": 2052,
+   "cc_rating": 3.7,
+   "gt": 70367,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Carnival Firenze": {
+   "built": 2020,
+   "capacity": 4126,
+   "cc_rating": null,
+   "gt": 135156,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Carnival Freedom": {
+   "built": 2007,
+   "capacity": 2974,
+   "cc_rating": null,
+   "gt": 110000,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Carnival Glory": {
+   "built": 2003,
+   "capacity": 2974,
+   "cc_rating": null,
+   "gt": 110000,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Carnival Horizon": {
+   "built": 2018,
+   "capacity": 3960,
+   "cc_rating": null,
+   "gt": 133596,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Carnival Jubilee": {
+   "built": 2023,
+   "capacity": 5374,
+   "cc_rating": null,
+   "gt": 182800,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Carnival Legend": {
+   "built": 2002,
+   "capacity": 2124,
+   "cc_rating": null,
+   "gt": 88500,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Carnival Liberty": {
+   "built": 2005,
+   "capacity": 2974,
+   "cc_rating": null,
+   "gt": 110000,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Carnival Luminosa": {
+   "built": 2009,
+   "capacity": 2260,
+   "cc_rating": null,
+   "gt": 92720,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Carnival Magic": {
+   "built": 2011,
+   "capacity": 3646,
+   "cc_rating": null,
+   "gt": 128048,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Carnival Mardi Gras": {
+   "built": 2020,
+   "capacity": 5282,
+   "cc_rating": null,
+   "gt": 181808,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Carnival Miracle": {
+   "built": 2004,
+   "capacity": 2124,
+   "cc_rating": null,
+   "gt": 88500,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Carnival Panorama": {
+   "built": 2019,
+   "capacity": 4008,
+   "cc_rating": null,
+   "gt": 133868,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Carnival Paradise": {
+   "built": 1998,
+   "capacity": 2052,
+   "cc_rating": null,
+   "gt": 70367,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Carnival Pride": {
+   "built": 2001,
+   "capacity": 2124,
+   "cc_rating": 3.9,
+   "gt": 88500,
+   "line": "Carnival Cruise Line",
+   "refurb": 2023
+  },
+  "Carnival Radiance": {
+   "built": 2000,
+   "capacity": 2984,
+   "cc_rating": null,
+   "gt": 101509,
+   "line": "Carnival Cruise Line",
+   "refurb": 2021
+  },
+  "Carnival Spirit": {
+   "built": 2001,
+   "capacity": 2124,
+   "cc_rating": null,
+   "gt": 88500,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Carnival Splendor": {
+   "built": 2008,
+   "capacity": 3011,
+   "cc_rating": null,
+   "gt": 113300,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Carnival Sunrise": {
+   "built": 1999,
+   "capacity": 2984,
+   "cc_rating": null,
+   "gt": 101509,
+   "line": "Carnival Cruise Line",
+   "refurb": 2019
+  },
+  "Carnival Sunshine": {
+   "built": 1996,
+   "capacity": 3002,
+   "cc_rating": null,
+   "gt": 102853,
+   "line": "Carnival Cruise Line",
+   "refurb": 2013
+  },
+  "Carnival Valor": {
+   "built": 2004,
+   "capacity": 2974,
+   "cc_rating": null,
+   "gt": 110000,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Carnival Venezia": {
+   "built": 2019,
+   "capacity": 4090,
+   "cc_rating": null,
+   "gt": 135225,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Carnival Vista": {
+   "built": 2016,
+   "capacity": 3934,
+   "cc_rating": null,
+   "gt": 133596,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Celebrity Apex": {
+   "built": 2020,
+   "capacity": 2910,
+   "cc_rating": null,
+   "gt": 130818,
+   "line": "Celebrity Cruises",
+   "refurb": null
+  },
+  "Celebrity Ascent": {
+   "built": 2023,
+   "capacity": 3260,
+   "cc_rating": null,
+   "gt": 141420,
+   "line": "Celebrity Cruises",
+   "refurb": null
+  },
+  "Celebrity Beyond": {
+   "built": 2022,
+   "capacity": 3260,
+   "cc_rating": null,
+   "gt": 141420,
+   "line": "Celebrity Cruises",
+   "refurb": null
+  },
+  "Celebrity Constellation": {
+   "built": 2002,
+   "capacity": 2038,
+   "cc_rating": null,
+   "gt": 90940,
+   "line": "Celebrity Cruises",
+   "refurb": null
+  },
+  "Celebrity Edge": {
+   "built": 2018,
+   "capacity": 2918,
+   "cc_rating": null,
+   "gt": 130818,
+   "line": "Celebrity Cruises",
+   "refurb": null
+  },
+  "Celebrity Equinox": {
+   "built": 2009,
+   "capacity": 2850,
+   "cc_rating": null,
+   "gt": 121878,
+   "line": "Celebrity Cruises",
+   "refurb": null
+  },
+  "Celebrity Reflection": {
+   "built": 2012,
+   "capacity": 3030,
+   "cc_rating": null,
+   "gt": 125366,
+   "line": "Celebrity Cruises",
+   "refurb": null
+  },
+  "Celebrity Silhouette": {
+   "built": 2011,
+   "capacity": 2886,
+   "cc_rating": null,
+   "gt": 122210,
+   "line": "Celebrity Cruises",
+   "refurb": null
+  },
+  "Celebrity Summit": {
+   "built": 2001,
+   "capacity": 2158,
+   "cc_rating": null,
+   "gt": 90940,
+   "line": "Celebrity Cruises",
+   "refurb": 2019
+  },
+  "Disney Dream": {
+   "built": 2011,
+   "capacity": 4000,
+   "cc_rating": null,
+   "gt": 129690,
+   "line": "Disney Cruise Line",
+   "refurb": null
+  },
+  "Disney Magic": {
+   "built": 1998,
+   "capacity": 2713,
+   "cc_rating": null,
+   "gt": 83338,
+   "line": "Disney Cruise Line",
+   "refurb": null
+  },
+  "Disney Treasure": {
+   "built": 2024,
+   "capacity": 4000,
+   "cc_rating": null,
+   "gt": 144000,
+   "line": "Disney Cruise Line",
+   "refurb": null
+  },
+  "Disney Wish": {
+   "built": 2022,
+   "capacity": 4000,
+   "cc_rating": null,
+   "gt": 144000,
+   "line": "Disney Cruise Line",
+   "refurb": null
+  },
+  "Enchanted Princess": {
+   "built": 2020,
+   "capacity": 3660,
+   "cc_rating": null,
+   "gt": 141376,
+   "line": "Princess Cruises",
+   "refurb": null
+  },
+  "Enchantment of the Seas": {
+   "built": 1997,
+   "capacity": 2252,
+   "cc_rating": null,
+   "gt": 82910,
+   "line": "Royal Caribbean",
+   "refurb": null
+  },
+  "Eurodam": {
+   "built": 2008,
+   "capacity": 2104,
+   "cc_rating": null,
+   "gt": 86273,
+   "line": "Holland America Line",
+   "refurb": null
+  },
+  "Explorer of the Seas": {
+   "built": 2000,
+   "capacity": 3084,
+   "cc_rating": null,
+   "gt": 137308,
+   "line": "Royal Caribbean",
+   "refurb": null
+  },
+  "Freedom of the Seas": {
+   "built": 2006,
+   "capacity": 3782,
+   "cc_rating": null,
+   "gt": 156271,
+   "line": "Royal Caribbean",
+   "refurb": 2020
+  },
+  "Grandeur of the Seas": {
+   "built": 1996,
+   "capacity": 1992,
+   "cc_rating": null,
+   "gt": 73817,
+   "line": "Royal Caribbean",
+   "refurb": null
+  },
+  "Icon of the Seas": {
+   "built": 2024,
+   "capacity": 5610,
+   "cc_rating": null,
+   "gt": 248663,
+   "line": "Royal Caribbean",
+   "refurb": null
+  },
+  "Jewel of the Seas": {
+   "built": 2004,
+   "capacity": 2100,
+   "cc_rating": null,
+   "gt": 90090,
+   "line": "Royal Caribbean",
+   "refurb": null
+  },
+  "Liberty of the Seas": {
+   "built": 2007,
+   "capacity": 3798,
+   "cc_rating": null,
+   "gt": 154407,
+   "line": "Royal Caribbean",
+   "refurb": null
+  },
+  "MSC Armonia": {
+   "built": 2001,
+   "capacity": 1960,
+   "cc_rating": null,
+   "gt": 65542,
+   "line": "MSC Cruises",
+   "refurb": null
+  },
+  "MSC Bellissima": {
+   "built": 2019,
+   "capacity": 4488,
+   "cc_rating": null,
+   "gt": 171598,
+   "line": "MSC Cruises",
+   "refurb": null
+  },
+  "MSC Divina": {
+   "built": 2012,
+   "capacity": 3502,
+   "cc_rating": null,
+   "gt": 139072,
+   "line": "MSC Cruises",
+   "refurb": null
+  },
+  "MSC Euribia": {
+   "built": 2023,
+   "capacity": 4842,
+   "cc_rating": null,
+   "gt": 183500,
+   "line": "MSC Cruises",
+   "refurb": null
+  },
+  "MSC Fantasia": {
+   "built": 2008,
+   "capacity": 3274,
+   "cc_rating": null,
+   "gt": 137936,
+   "line": "MSC Cruises",
+   "refurb": null
+  },
+  "MSC Grandiosa": {
+   "built": 2019,
+   "capacity": 4842,
+   "cc_rating": null,
+   "gt": 181541,
+   "line": "MSC Cruises",
+   "refurb": null
+  },
+  "MSC Lirica": {
+   "built": 2003,
+   "capacity": 1984,
+   "cc_rating": null,
+   "gt": 65591,
+   "line": "MSC Cruises",
+   "refurb": null
+  },
+  "MSC Magnifica": {
+   "built": 2010,
+   "capacity": 2518,
+   "cc_rating": null,
+   "gt": 95128,
+   "line": "MSC Cruises",
+   "refurb": null
+  },
+  "MSC Meraviglia": {
+   "built": 2017,
+   "capacity": 4488,
+   "cc_rating": null,
+   "gt": 171598,
+   "line": "MSC Cruises",
+   "refurb": null
+  },
+  "MSC Opera": {
+   "built": 2004,
+   "capacity": 2055,
+   "cc_rating": null,
+   "gt": 65591,
+   "line": "MSC Cruises",
+   "refurb": null
+  },
+  "MSC Orchestra": {
+   "built": 2007,
+   "capacity": 2550,
+   "cc_rating": null,
+   "gt": 92409,
+   "line": "MSC Cruises",
+   "refurb": null
+  },
+  "MSC Poesia": {
+   "built": 2008,
+   "capacity": 2550,
+   "cc_rating": null,
+   "gt": 92627,
+   "line": "MSC Cruises",
+   "refurb": null
+  },
+  "MSC Preziosa": {
+   "built": 2013,
+   "capacity": 3502,
+   "cc_rating": null,
+   "gt": 139072,
+   "line": "MSC Cruises",
+   "refurb": null
+  },
+  "MSC Seascape": {
+   "built": 2022,
+   "capacity": 4560,
+   "cc_rating": null,
+   "gt": 169380,
+   "line": "MSC Cruises",
+   "refurb": null
+  },
+  "MSC Seashore": {
+   "built": 2021,
+   "capacity": 4560,
+   "cc_rating": null,
+   "gt": 169380,
+   "line": "MSC Cruises",
+   "refurb": null
+  },
+  "MSC Seaside": {
+   "built": 2017,
+   "capacity": 4132,
+   "cc_rating": null,
+   "gt": 153516,
+   "line": "MSC Cruises",
+   "refurb": null
+  },
+  "MSC Sinfonia": {
+   "built": 2002,
+   "capacity": 1960,
+   "cc_rating": null,
+   "gt": 65542,
+   "line": "MSC Cruises",
+   "refurb": null
+  },
+  "MSC Splendida": {
+   "built": 2009,
+   "capacity": 3274,
+   "cc_rating": null,
+   "gt": 137936,
+   "line": "MSC Cruises",
+   "refurb": null
+  },
+  "MSC Virtuosa": {
+   "built": 2021,
+   "capacity": 4842,
+   "cc_rating": null,
+   "gt": 181541,
+   "line": "MSC Cruises",
+   "refurb": null
+  },
+  "MSC World America": {
+   "built": 2025,
+   "capacity": 5200,
+   "cc_rating": null,
+   "gt": 215863,
+   "line": "MSC Cruises",
+   "refurb": null
+  },
+  "Mariner of the Seas": {
+   "built": 2003,
+   "capacity": 3114,
+   "cc_rating": null,
+   "gt": 139863,
+   "line": "Royal Caribbean",
+   "refurb": 2018
+  },
+  "Navigator of the Seas": {
+   "built": 2002,
+   "capacity": 3388,
+   "cc_rating": null,
+   "gt": 139999,
+   "line": "Royal Caribbean",
+   "refurb": 2019
+  },
+  "Nieuw Statendam": {
+   "built": 2018,
+   "capacity": 2666,
+   "cc_rating": null,
+   "gt": 99836,
+   "line": "Holland America Line",
+   "refurb": null
+  },
+  "Norwegian Aqua": {
+   "built": 2025,
+   "capacity": 3571,
+   "cc_rating": null,
+   "gt": 156300,
+   "line": "Norwegian Cruise Line",
+   "refurb": null
+  },
+  "Norwegian Bliss": {
+   "built": 2018,
+   "capacity": 4005,
+   "cc_rating": null,
+   "gt": 168028,
+   "line": "Norwegian Cruise Line",
+   "refurb": null
+  },
+  "Norwegian Breakaway": {
+   "built": 2013,
+   "capacity": 3963,
+   "cc_rating": null,
+   "gt": 145655,
+   "line": "Norwegian Cruise Line",
+   "refurb": null
+  },
+  "Norwegian Dawn": {
+   "built": 2002,
+   "capacity": 2340,
+   "cc_rating": null,
+   "gt": 92250,
+   "line": "Norwegian Cruise Line",
+   "refurb": null
+  },
+  "Norwegian Encore": {
+   "built": 2019,
+   "capacity": 3998,
+   "cc_rating": null,
+   "gt": 169116,
+   "line": "Norwegian Cruise Line",
+   "refurb": null
+  },
+  "Norwegian Epic": {
+   "built": 2010,
+   "capacity": 4100,
+   "cc_rating": null,
+   "gt": 155873,
+   "line": "Norwegian Cruise Line",
+   "refurb": null
+  },
+  "Norwegian Escape": {
+   "built": 2015,
+   "capacity": 4266,
+   "cc_rating": null,
+   "gt": 164998,
+   "line": "Norwegian Cruise Line",
+   "refurb": null
+  },
+  "Norwegian Gem": {
+   "built": 2007,
+   "capacity": 2394,
+   "cc_rating": null,
+   "gt": 93530,
+   "line": "Norwegian Cruise Line",
+   "refurb": null
+  },
+  "Norwegian Getaway": {
+   "built": 2014,
+   "capacity": 3963,
+   "cc_rating": null,
+   "gt": 145655,
+   "line": "Norwegian Cruise Line",
+   "refurb": null
+  },
+  "Norwegian Jade": {
+   "built": 2006,
+   "capacity": 2402,
+   "cc_rating": null,
+   "gt": 93530,
+   "line": "Norwegian Cruise Line",
+   "refurb": null
+  },
+  "Norwegian Joy": {
+   "built": 2017,
+   "capacity": 3883,
+   "cc_rating": null,
+   "gt": 167725,
+   "line": "Norwegian Cruise Line",
+   "refurb": null
+  },
+  "Norwegian Pearl": {
+   "built": 2006,
+   "capacity": 2394,
+   "cc_rating": null,
+   "gt": 93530,
+   "line": "Norwegian Cruise Line",
+   "refurb": null
+  },
+  "Norwegian Prima": {
+   "built": 2022,
+   "capacity": 3099,
+   "cc_rating": null,
+   "gt": 143535,
+   "line": "Norwegian Cruise Line",
+   "refurb": null
+  },
+  "Norwegian Sky": {
+   "built": 1999,
+   "capacity": 2004,
+   "cc_rating": null,
+   "gt": 77104,
+   "line": "Norwegian Cruise Line",
+   "refurb": null
+  },
+  "Norwegian Star": {
+   "built": 2001,
+   "capacity": 2348,
+   "cc_rating": null,
+   "gt": 91740,
+   "line": "Norwegian Cruise Line",
+   "refurb": null
+  },
+  "Norwegian Sun": {
+   "built": 2001,
+   "capacity": 1878,
+   "cc_rating": null,
+   "gt": 78309,
+   "line": "Norwegian Cruise Line",
+   "refurb": null
+  },
+  "Norwegian Viva": {
+   "built": 2023,
+   "capacity": 3099,
+   "cc_rating": null,
+   "gt": 143535,
+   "line": "Norwegian Cruise Line",
+   "refurb": null
+  },
+  "Oasis of the Seas": {
+   "built": 2009,
+   "capacity": 5400,
+   "cc_rating": null,
+   "gt": 226838,
+   "line": "Royal Caribbean",
+   "refurb": 2019
+  },
+  "Odyssey of the Seas": {
+   "built": 2021,
+   "capacity": 4105,
+   "cc_rating": null,
+   "gt": 167704,
+   "line": "Royal Caribbean",
+   "refurb": null
+  },
+  "Regal Princess": {
+   "built": 2014,
+   "capacity": 3560,
+   "cc_rating": null,
+   "gt": 142229,
+   "line": "Princess Cruises",
+   "refurb": null
+  },
+  "Resilient Lady": {
+   "built": 2022,
+   "capacity": 2770,
+   "cc_rating": null,
+   "gt": 110000,
+   "line": "Virgin Voyages",
+   "refurb": null
+  },
+  "Rhapsody of the Seas": {
+   "built": 1997,
+   "capacity": 1998,
+   "cc_rating": null,
+   "gt": 78491,
+   "line": "Royal Caribbean",
+   "refurb": null
+  },
+  "Rotterdam": {
+   "built": 2021,
+   "capacity": 2668,
+   "cc_rating": null,
+   "gt": 99836,
+   "line": "Holland America Line",
+   "refurb": null
+  },
+  "Scarlet Lady": {
+   "built": 2020,
+   "capacity": 2770,
+   "cc_rating": null,
+   "gt": 110000,
+   "line": "Virgin Voyages",
+   "refurb": null
+  },
+  "Serenade of the Seas": {
+   "built": 2003,
+   "capacity": 2146,
+   "cc_rating": null,
+   "gt": 90090,
+   "line": "Royal Caribbean",
+   "refurb": null
+  },
+  "Sky Princess": {
+   "built": 2019,
+   "capacity": 3660,
+   "cc_rating": null,
+   "gt": 141376,
+   "line": "Princess Cruises",
+   "refurb": null
+  },
+  "Star of the Seas": {
+   "built": 2025,
+   "capacity": 5610,
+   "cc_rating": null,
+   "gt": 248663,
+   "line": "Royal Caribbean",
+   "refurb": null
+  },
+  "Sun Princess": {
+   "built": 2024,
+   "capacity": 4300,
+   "cc_rating": null,
+   "gt": 175500,
+   "line": "Princess Cruises",
+   "refurb": null
+  },
+  "Symphony of the Seas": {
+   "built": 2018,
+   "capacity": 5518,
+   "cc_rating": null,
+   "gt": 228081,
+   "line": "Royal Caribbean",
+   "refurb": null
+  },
+  "Utopia of the Seas": {
+   "built": 2024,
+   "capacity": 5668,
+   "cc_rating": null,
+   "gt": 231000,
+   "line": "Royal Caribbean",
+   "refurb": null
+  },
+  "Valiant Lady": {
+   "built": 2021,
+   "capacity": 2770,
+   "cc_rating": null,
+   "gt": 110000,
+   "line": "Virgin Voyages",
+   "refurb": null
+  },
+  "Vision of the Seas": {
+   "built": 1998,
+   "capacity": 2050,
+   "cc_rating": null,
+   "gt": 78617,
+   "line": "Royal Caribbean",
+   "refurb": null
+  },
+  "Wonder of the Seas": {
+   "built": 2022,
+   "capacity": 5734,
+   "cc_rating": null,
+   "gt": 235600,
+   "line": "Royal Caribbean",
+   "refurb": null
+  },
+  "Zuiderdam": {
+   "built": 2002,
+   "capacity": 1964,
+   "cc_rating": null,
+   "gt": 82305,
+   "line": "Holland America Line",
+   "refurb": null
+  }
+ }
+}

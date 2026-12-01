@@ -1,0 +1,1 @@
+{"blackouts":[],"note":"Calendar blackout windows for the cruise tracker. Deals DEPARTING inside any window are hidden from the main deal lists, tagged 'blackout', and excluded from alerts. Format: {\"start\": \"YYYY-MM-DD\", \"end\": \"YYYY-MM-DD\", \"label\": \"why\"}. Populate from Cherie's calendar in the main chat. Seeded empty."}
