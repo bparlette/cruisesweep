@@ -1,8 +1,9 @@
 # CruiseSweep — replication package MANIFEST
 
 **Version stamp:** assembled **Tue Dec 1, 2026, 6:09 PM ET**; last
-refreshed **Dec 1, 2026, 6:34 PM ET** (Top 100 + 2015 ship-age gate —
-see provenance) from the live workspace `~/workspace/cruise-tracker/`,
+refreshed **Dec 1, 2026, ~6:55 PM ET** (vote-bleed fix in render.py;
+before that 6:34 PM ET for the Top 100 + 2015 ship-age gate — see
+provenance) from the live workspace `~/workspace/cruise-tracker/`,
 at Cherie's instruction
 ("keep track of all the details… when I'm happy I want my dad to run
 the exact same thing with his Muse AI").
@@ -21,7 +22,13 @@ itself is not gated). `data/ship_facts.json` grew to **136 ships**
 (28 entries researched and added Dec 1 for ships in the deal set;
 `Beachcomber` deliberately left out — facts unverified). The sample
 output is the gated Top-100 dashboard as published Dec 1 (evening)
-from the sweep-5 dataset.
+from the sweep-5 dataset. **Vote-bleed fix (Dec 1, ~6:55 PM ET):**
+`render.py`'s card vote/pin display now derives at render time from
+the keyed vote store (per-dealKey), with an `@media (hover: none)`
+guard so a touch tap's latched hover can't paint the next card's 👎
+red after a removal; verified by a paint-level A/B at 393×852
+(pre-fix neighbor computed rgb(197,34,31) red under a latched hover,
+post-fix rgb(68,71,70) neutral).
 
 **Price fix — LANDED during assembly, included:** the CruiseDirect
 price-parser correction shipped not as a parser change but as the
@@ -42,30 +49,30 @@ marks left in the package.
 | `MATH.md` | 17,238 | Every formula and rule, transcribed from the code |
 | `SOURCES.md` | 11,340 | Every source, how it's read, bot-wall behavior, checkout-proof method |
 | `DATA.md` | 6,095 | Schema, seed files, personal vs universal values |
-| `UI.md` | 9,460 | Dashboard spec: cards, approved filter set, pagination contract, publishing |
+| `UI.md` | 9,997 | Dashboard spec: cards, approved filter set, pagination contract, publishing |
 | `cron-body.md` | 10,628 | The `cruise-tracker-sweep` job's exact body (every 8h) + substitution notes |
 | `code/sweep.py` | 91,722 | The sweep (fetch, parse, store, flights, analysis, guard, alerts) |
-| `code/render.py` | 115,505 | The dashboard renderer (design v2, guard mirrored) |
+| `code/render.py` | 117,414 | The dashboard renderer (design v2, guard mirrored) |
 | `code/serve.py` | 3,801 | Local server + vote/watch persistence API (port 8931) |
 | `code/render-DESIGN-NOTES.md` | 5,413 | The design-v2 README from the workspace |
 | `data/port_costs.json` | 2,028 | Home airports + port ground config (seed) |
 | `data/ship_facts.json` | 21,416 | 136 ships (seed) |
 | `data/blackouts.json` | 337 | Blackout windows (seed, empty) |
 | `data/schema.sql` | 1,134 | SQLite DDL dumped from the live DB |
-| `sample-output.html.gz` | 364,033 | Reference dashboard render — gated Top-100 build (raw 4,200,327 B, MD5 `4f4302c5e72252be0057d1536efd629d`) |
+| `sample-output.html.gz` | 364,682 | Reference dashboard render — gated Top-100 build + vote-bleed fix (raw 4,202,232 B, MD5 `a1238e126ab3921b24b912b6da3e99a9`) |
 
 ## SHA-256 checksums (code/ and seed data)
 
 ```
 0db3f466a6faaf1a37f1781a578a8331916f3d80112efc8e78d3df933bdd6c81  code/sweep.py
-0156ddc95aa97b01d0a37e17b99faf4fd0626cdf597645dc94ea56a9ef9739aa  code/render.py
+1b27f7db48555c78c55090b88ec921b66c8554073be2c07690b6d7008d1486fb  code/render.py
 c8a0b0bde7df329fbeeb61b2fcbcc079f07e7aaf366abb3d5e25acfc38d820ba  code/serve.py
 6b92a9c6bbec07e3ebcc0249e2df59ce0e32680b6db65a3f7073b7fc2bf89787  code/render-DESIGN-NOTES.md
 0d94009c6502b6cbd22a26d6a3924fb3c35a8fff543314437c026976e58925f5  data/port_costs.json
 2b1b395b8ff952c3eb3cd0e8ad1b96da34e77c6c11c120b85521dbd07fd212a8  data/ship_facts.json
 7a785e3b40299b56fe20b9dea4d3910ac87d3a904ab2229dac643571e375f134  data/blackouts.json
 f4c3836e862aa5d0465eb0f5ca74d2f9cb69487d45dab162038039b535e7b943  data/schema.sql
-c8c0d70f5c6c4ebe504a2d5cce5ab66bc96a157dbb9243f8cdfd2fdc73005642  sample-output.html.gz
+ddfd94062fa45e0075f3583da81271f29114a74387724f42ed8401c64915b977  sample-output.html.gz
 ```
 
 The code copies were verified byte-identical to the workspace

@@ -158,6 +158,14 @@ crashed the page on a phone. The contract, from `render.py`:
   the Best Value / Fit Score orderings and the potentials order. It
   does **not** reorder the Top 100, which stays a pure price ranking
   by design (MATH.md §11).
+- **Vote display is rendered from the keyed store, and touch-hover
+  can never paint a vote:** each card's 👍/👎/pin state is derived at
+  render time from `persisted.votes`/`persisted.watches` under that
+  deal's own dealKey, and an `@media (hover: none)` CSS guard
+  neutralizes the vote buttons' hover colors on touch devices —
+  fixing the Dec 1 bleed where a tap's latched `:hover` painted the
+  *next* card's 👎 red after a removal (the DOM classes were always
+  correct; the paint stuck to the tap point, not the cruise).
 - Opened as a file or on the hosted page: state falls back to
   localStorage (key `cruiseTrackerStateV1`) and the "Export votes"
   button produces `votes_export.json`, which the next sweep imports.

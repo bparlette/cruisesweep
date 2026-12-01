@@ -953,6 +953,23 @@ PAGE_HEAD = """<!DOCTYPE html>
       font-variant-numeric: tabular-nums;
     }
 
+    /* Vote-bleed guard (Cherie, Dec 1): on touch devices the browser
+       latches the tap's :hover state onto whatever element sits under
+       the tap point AFTER the tap handler runs. Tapping thumbs-down
+       destroys that button and re-renders the list, so the NEXT card's
+       thumbs-down button landed under the same point and painted red
+       via hover:text-google-red — the vote color stuck to the slot,
+       not the cruise. On devices that cannot hover, hover must never
+       recolor a vote/pin button: its color comes only from the
+       render-time class derived from that deal's own stored vote. */
+    @media (hover: none) {
+      .votebtn:not(.is-on):hover {
+        background-color: rgba(255, 255, 255, 0.9) !important;
+        color: #444746 !important;
+        border-color: rgba(255, 255, 255, 0.8) !important;
+      }
+    }
+
     /* Animated subtle dash along route trajectory */
     @keyframes routeFlow {
       to {
@@ -1402,6 +1419,13 @@ APP_JS = """
      */
     function renderVectorRouteMap(deal) {
       const map = deal.map;
+      // Vote/pin DISPLAY is derived fresh, at render time, from the
+      // keyed vote store (persisted.votes / persisted.watches under
+      // THIS deal's own dealKey) — never from state carried on a DOM
+      // node or a list position, so one card's vote can never render
+      // on another card. (Vote-bleed fix, Dec 1.)
+      const myVote = persisted.votes[deal.dealKey] || null;
+      const myPin = !!persisted.watches[deal.dealKey];
       const placedLabels = [];
       const nodesMarkup = map.nodes.map((node, idx) => {
         const isOrigin = node.type === 'origin';
@@ -1483,9 +1507,9 @@ APP_JS = """
               onclick="toggleVote('${deal.id}', 'up')"
               aria-label="Thumbs up deal"
               title="Keep this deal"
-              class="w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-md border transition-all cursor-pointer ${
-                deal.vote === 'up'
-                  ? 'bg-google-green text-white border-google-green shadow-sm scale-105'
+              class="votebtn w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-md border transition-all cursor-pointer ${
+                myVote === 'up'
+                  ? 'is-on bg-google-green text-white border-google-green shadow-sm scale-105'
                   : 'bg-white/90 hover:bg-white text-google-textSecondary hover:text-google-green border-white/80 shadow-xs'
               }"
             >
@@ -1496,9 +1520,9 @@ APP_JS = """
               onclick="toggleVote('${deal.id}', 'down')"
               aria-label="Thumbs down deal"
               title="Remove this deal — it stays removed"
-              class="w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-md border transition-all cursor-pointer ${
-                deal.vote === 'down'
-                  ? 'bg-google-red text-white border-google-red shadow-sm scale-105'
+              class="votebtn w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-md border transition-all cursor-pointer ${
+                myVote === 'down'
+                  ? 'is-on bg-google-red text-white border-google-red shadow-sm scale-105'
                   : 'bg-white/90 hover:bg-white text-google-textSecondary hover:text-google-red border-white/80 shadow-xs'
               }"
             >
@@ -1508,14 +1532,14 @@ APP_JS = """
             <button
               onclick="togglePin('${deal.id}')"
               aria-label="Pin deal"
-              title="${deal.pinned ? 'Unpin sailing' : 'Watch this sailing — alert on a $25 drop or crossing $150/day'}"
-              class="w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-md border transition-all cursor-pointer ${
-                deal.pinned
-                  ? 'bg-google-blue text-white border-google-blue shadow-sm scale-105'
+              title="${myPin ? 'Unpin sailing' : 'Watch this sailing — alert on a $25 drop or crossing $150/day'}"
+              class="votebtn w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-md border transition-all cursor-pointer ${
+                myPin
+                  ? 'is-on bg-google-blue text-white border-google-blue shadow-sm scale-105'
                   : 'bg-white/90 hover:bg-white text-google-textSecondary hover:text-google-blue border-white/80 shadow-xs'
               }"
             >
-              <i data-lucide="pin" class="w-3.5 h-3.5 pointer-events-none ${deal.pinned ? 'fill-current' : ''}"></i>
+              <i data-lucide="pin" class="w-3.5 h-3.5 pointer-events-none ${myPin ? 'fill-current' : ''}"></i>
             </button>
           </div>
         </div>
@@ -1577,6 +1601,9 @@ APP_JS = """
       const pricing = getDealPricing(deal);
       const cabin = deal.cabins[deal.selectedCabin];
       const fitBadge = formatFitBadge(getEffectiveFit(deal));
+      // Pin display likewise derives from this deal's own dealKey in
+      // the watch store at render time (see renderVectorRouteMap).
+      const myPin = !!persisted.watches[deal.dealKey];
 
       const routeStepperHtml = deal.routeStops.map((stop, index) => {
         const isLast = index === deal.routeStops.length - 1;
@@ -1647,7 +1674,7 @@ APP_JS = """
         <article
           data-deal-id="${deal.id}"
           class="deal-card flex flex-col bg-white rounded-3xl overflow-hidden border ${
-            deal.pinned ? 'border-google-blue ring-2 ring-google-blue/15 shadow-m3-3' : 'border-google-outline shadow-m3-1'
+            myPin ? 'border-google-blue ring-2 ring-google-blue/15 shadow-m3-3' : 'border-google-outline shadow-m3-1'
           }"
         >
           ${renderVectorRouteMap(deal)}
@@ -1674,7 +1701,7 @@ APP_JS = """
                   <h2 class="font-display text-lg font-bold text-google-textPrimary tracking-tight leading-snug">
                     ${esc(deal.ship)}
                   </h2>
-                  ${deal.pinned ? `
+                  ${myPin ? `
                     <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-google-blueContainer text-google-blue">
                       <i data-lucide="pin" class="w-3 h-3 fill-current"></i> Pinned
                     </span>
@@ -2032,6 +2059,10 @@ APP_JS = """
       }
       saveLocal();
       renderApp();
+      // Drop focus/hover from the tapped button (it may have just been
+      // destroyed by the re-render) so no touch-hover latch can paint
+      // the replacement card's button with this card's vote color.
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     }
 
     function togglePin(dealId) {
@@ -2049,6 +2080,7 @@ APP_JS = """
       }
       saveLocal();
       renderApp();
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     }
 
     function resetFilters() {
