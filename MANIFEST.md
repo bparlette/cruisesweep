@@ -40,7 +40,7 @@ marks left in the package.
 
 | File | Bytes | What it is |
 |---|---|---|
-| `DAD-PROMPT.md` | 6,392 | The self-contained prompt to hand Dad (supersedes `../DAD-BUILD-PROMPT.md`) |
+| `DAD-PROMPT.md` | 7,416 | The self-contained prompt to hand Dad (supersedes `../DAD-BUILD-PROMPT.md`) |
 | `MATH.md` | 15,218 | Every formula and rule, transcribed from the code |
 | `SOURCES.md` | 11,340 | Every source, how it's read, bot-wall behavior, checkout-proof method |
 | `DATA.md` | 6,095 | Schema, seed files, personal vs universal values |

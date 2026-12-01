@@ -25,6 +25,9 @@ case, and report back honestly.
 2. **My home airports, in preference order** (e.g. "RIC first, then
    IAD, DCA").
 3. **Any date ranges I can never travel** (for the blackout file).
+4. **My Top 100 ranking preference — ALREADY SET, do not ask:** I
+   prefer **long cheap cruises over short cheap ones**. Apply the
+   ranking variant in "My Top 100 ranking" below exactly as written.
 
 Then substitute my answers everywhere the package carries Cherie's
 values:
@@ -62,6 +65,27 @@ values:
   listing table publishing a base fare as if it were the all-in price
   (MSC Grandiosa, $131pp vs $375.60pp real). Keep the guard's two
   copies (`sweep.py` and `render.py`) in step if either ever changes.
+
+## My Top 100 ranking — Dad's variant (already set)
+
+The dashboard's Top 100 works exactly as in Cherie's version —
+trusted prices only, at most 3 dates per ship + route + cabin — with
+ONE change to the ordering. This is my standing preference, passed on
+by Cherie (Dec 1, 2026): **long cheap cruises over short cheap
+ones.** Do not ask me about it; just apply it:
+
+- Group the deals into **price bands of $10/person/day** — the band
+  is the $/person/day **rounded to the nearest $10** (so $48/day and
+  $52/day are both in the $50 band).
+- Cheaper bands rank before pricier bands.
+- **Within a band, the LONGEST cruise ranks first** (most nights
+  wins).
+- Then order by exact **$/person/day ascending**.
+
+Example: a 14-night cruise at $52/person/day outranks a 5-night
+cruise at $48/person/day — same $50 band, and longer wins. But a
+$48/day cruise still beats a $61/day cruise no matter how long the
+$61 one is, because bands come first.
 
 ## Step 2 — My own Vacations To Go account (never Cherie's)
 
