@@ -114,15 +114,15 @@ numbers, not to hide one. The comparison is **spent only when ALL of
 these hold** (Cherie's scope rule, Dec 1, 2026):
 
 - headline `pp_day <= 150.0`, AND
-- the ship passes the age test: `built >= 2006` **OR** `refurb >= 2006`
-  (years from `data/ship_facts.json`), AND
+- the ship passes the **2015 ship-age gate** (§11):
+  `max(built, refurb) >= 2015` (years from `data/ship_facts.json`), AND
 - more than one source carries the sailing.
 
 Age-test details: if `refurb` is unknown (`null`), the ship is judged on
 build year alone and the card flags its age data **unverified**
 (`age_unverified = refurb is None`) — never guess a refurb year. If the
-ship is missing from `ship_facts.json` entirely, the age test fails and
-there is no cross-check.
+ship is missing from `ship_facts.json` entirely, the gate fails and
+there is no cross-check (and, per §11, the sailing appears nowhere).
 
 When it fires, the note is exactly:
 
@@ -299,3 +299,38 @@ Cherie; the owner fills it from their own calendar.
   returned 0/30 so far; see MANIFEST.md gaps.)
 - Repositioning flag: first port ≠ last port (canonical comparison at
   fetch time for repo-origin records; string comparison in `enrich()`).
+
+## 11. The 2015 ship-age gate and the Top 100 (added Dec 1, 2026, evening)
+
+**Ship-age gate** (`SHIP_YEAR_CUTOFF = 2015` in both `sweep.py` and
+`render.py`; Cherie: "make the cut off 2015 for everything"). A
+sailing is eligible for **any** surfaced output — deals, potentials,
+near misses, cross-check notes (§5), and all change alerts (§7) — only
+if its ship's effective year `max(built, refurb)` from
+`data/ship_facts.json` is **≥ 2015**. Refurb unknown → judged on build
+year. **No facts on file → not eligible** (age unverified). The gate
+replaced the earlier 2006 cross-check-only age test. Collection is
+deliberately **not** gated: the sweep keeps fetching and storing every
+ship (data is cheap); the gate lives in `analyze()` and
+`compute_changes()` only. On the sweep-5 dataset the gate takes the
+board from 3,366 deals to **1,881 deals / 63 ships**
+(2,379 sailings gated out in analysis).
+
+**Top 100** (`rank_top_deals()` in `render.py`, run on the gated,
+trusted headline deals). One-sentence version: *the 100 cheapest
+2015+ sailings by $/person/day, with near-identical repeats trimmed
+so one cruise can't fill the board.* Exactly:
+
+- Rank price = `pp_day − 5.0` for drive-to-port sailings (Baltimore /
+  Norfolk — no flight needed), else `pp_day`. Order ascending by rank
+  price; ties break on exact `pp_day`, then sail date, then sailing
+  key (fully deterministic).
+- Diversity cap: group = (ship, itinerary signature = departure port
+  + nights + port list, cabin class); walking down the order, accept
+  at most **3 dates per group** until 100 are accepted.
+- Each accepted deal carries `rank` (1–100) and `top100: true` in the
+  page data; the dashboard opens on this view (UI.md). The ranking is
+  a pure price ranking — the learned-fit/upvote ordering (§8) does not
+  reorder it; fit still drives the Best Value / Fit Score sorts and
+  the potentials order, and any user-picked sort applies within
+  whichever view is active.

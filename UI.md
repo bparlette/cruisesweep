@@ -35,7 +35,26 @@ the real thing from whatever DB it is pointed at.
   (per-source status strings from the latest sweep — including honest
   BLOCKED / BROWSER-ONLY states).
 - **Sorts:** Best Value (pinned first, then fit×15 − $/day), Price low→
-  high, Fit Score highest, Duration longest.
+  high, Fit Score highest, Duration longest. In the Top 100 view the
+  sort list gains **Top 100 Rank** at the top and it is the default
+  (see "Views" below); picking any other sort applies it within the
+  active view, and switching back to All with Rank still selected
+  falls back to Best Value (rank exists only inside the Top 100).
+
+## Views — ★ Top 100 | All (added Dec 1, 2026, evening)
+
+- The page **opens on ★ Top 100**: a toggle above the Deals grid —
+  `★ Top 100` | `All N deals` — switches between the ranked Top 100
+  (MATH.md §11) and the full deal list. Both views show **only
+  2015+ ships** (built or renovated 2015+, MATH.md §11); the banner
+  and the line under the toggle say so ("Ships built or renovated
+  2015+ · ranked by price per day · near-identical repeats trimmed to
+  3 dates each").
+- The count line reads `Top 100 of N deals` in Top view (or
+  `Showing X of Top 100 · N deals in All view` when filters narrow
+  it), and `Showing N itineraries` in All view.
+- Search, filters, and sorts apply **within the active view**;
+  pagination (40/page, below) works identically in both.
 
 ## The card
 
@@ -119,12 +138,26 @@ crashed the page on a phone. The contract, from `render.py`:
   reader keeps their scroll position.
 - Verified at 393×852: initial DOM = 40 + 40 cards (10,663 total
   nodes), continuous scroll reaches all 3,366, zero JS errors.
+  Re-verified Dec 1 (evening) on the gated Top-100 build: Top view
+  pages 40 → exactly 100 ("All 100 shown"), All view counts 1,881,
+  a 👎 tap removes the card in both views, zero JS errors.
 
 ## Votes on the page
 
 - Served locally by `code/serve.py` (port 8931): 👍/👎 POST to
   `/api/vote`, pins to `/api/watch`, state from `/api/state` — persisted
   in the DB `votes`/`watches` tables, so dismissals survive sweeps.
+- **👎 removes the card immediately and for good:** the tap re-renders
+  the list without it in every view (Top 100, All, potentials), and at
+  analysis time any `vote == "down"` sailing is skipped before deals,
+  potentials, and the Top 100 ranking are built — a downvoted deal can
+  never resurface. The vote itself persists in the store, so clearing
+  it (same `/api/vote` endpoint with `clear`) restores the deal on the
+  next render.
+- **👍 feeds the learned profile** (fit scores, MATH.md §8): it drives
+  the Best Value / Fit Score orderings and the potentials order. It
+  does **not** reorder the Top 100, which stays a pure price ranking
+  by design (MATH.md §11).
 - Opened as a file or on the hosted page: state falls back to
   localStorage (key `cruiseTrackerStateV1`) and the "Export votes"
   button produces `votes_export.json`, which the next sweep imports.

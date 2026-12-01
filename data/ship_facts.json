@@ -864,6 +864,230 @@
    "gt": 82305,
    "line": "Holland America Line",
    "refurb": null
+  },
+  "Allure of the Seas": {
+   "built": 2010,
+   "capacity": 5494,
+   "cc_rating": null,
+   "gt": 225282,
+   "line": "Royal Caribbean",
+   "refurb": 2025
+  },
+  "Azamara Journey": {
+   "built": 2000,
+   "capacity": 694,
+   "cc_rating": null,
+   "gt": 30277,
+   "line": "Azamara",
+   "refurb": 2016
+  },
+  "Brilliant Lady": {
+   "built": 2025,
+   "capacity": 2770,
+   "cc_rating": null,
+   "gt": 110000,
+   "line": "Virgin Voyages",
+   "refurb": null
+  },
+  "Carnival Festivale": {
+   "built": 2027,
+   "capacity": null,
+   "cc_rating": null,
+   "gt": null,
+   "line": "Carnival Cruise Line",
+   "refurb": null
+  },
+  "Celebrity Eclipse": {
+   "built": 2010,
+   "capacity": 2850,
+   "cc_rating": null,
+   "gt": 121878,
+   "line": "Celebrity Cruises",
+   "refurb": 2021
+  },
+  "Celebrity Xcel": {
+   "built": 2025,
+   "capacity": 3260,
+   "cc_rating": null,
+   "gt": 141420,
+   "line": "Celebrity Cruises",
+   "refurb": null
+  },
+  "Coral Princess": {
+   "built": 2003,
+   "capacity": 2000,
+   "cc_rating": null,
+   "gt": 91627,
+   "line": "Princess Cruises",
+   "refurb": 2019
+  },
+  "Crown Princess": {
+   "built": 2006,
+   "capacity": 3080,
+   "cc_rating": null,
+   "gt": 113561,
+   "line": "Princess Cruises",
+   "refurb": 2018
+  },
+  "Emerald Princess": {
+   "built": 2007,
+   "capacity": 3080,
+   "cc_rating": null,
+   "gt": 113561,
+   "line": "Princess Cruises",
+   "refurb": 2019
+  },
+  "Harmony of the Seas": {
+   "built": 2016,
+   "capacity": 5479,
+   "cc_rating": null,
+   "gt": 226963,
+   "line": "Royal Caribbean",
+   "refurb": null
+  },
+  "Independence of the Seas": {
+   "built": 2008,
+   "capacity": 3864,
+   "cc_rating": null,
+   "gt": 154407,
+   "line": "Royal Caribbean",
+   "refurb": 2018
+  },
+  "Island Princess": {
+   "built": 2003,
+   "capacity": 2200,
+   "cc_rating": null,
+   "gt": 92822,
+   "line": "Princess Cruises",
+   "refurb": 2017
+  },
+  "Islander": {
+   "built": 2000,
+   "capacity": 2114,
+   "cc_rating": null,
+   "gt": 85619,
+   "line": "Margaritaville at Sea",
+   "refurb": 2024
+  },
+  "Legend of the Seas": {
+   "built": 2026,
+   "capacity": null,
+   "cc_rating": null,
+   "gt": null,
+   "line": "Royal Caribbean",
+   "refurb": null
+  },
+  "MSC World Atlantic": {
+   "built": 2027,
+   "capacity": null,
+   "cc_rating": null,
+   "gt": null,
+   "line": "MSC Cruises",
+   "refurb": null
+  },
+  "Nieuw Amsterdam": {
+   "built": 2010,
+   "capacity": 2106,
+   "cc_rating": null,
+   "gt": 86700,
+   "line": "Holland America Line",
+   "refurb": 2023
+  },
+  "Norwegian Aura": {
+   "built": 2027,
+   "capacity": null,
+   "cc_rating": null,
+   "gt": null,
+   "line": "Norwegian Cruise Line",
+   "refurb": null
+  },
+  "Norwegian Jewel": {
+   "built": 2005,
+   "capacity": 2376,
+   "cc_rating": null,
+   "gt": 93502,
+   "line": "Norwegian Cruise Line",
+   "refurb": 2018
+  },
+  "Norwegian Luna": {
+   "built": 2026,
+   "capacity": 3571,
+   "cc_rating": null,
+   "gt": 156300,
+   "line": "Norwegian Cruise Line",
+   "refurb": null
+  },
+  "Oosterdam": {
+   "built": 2003,
+   "capacity": 1964,
+   "cc_rating": null,
+   "gt": 82820,
+   "line": "Holland America Line",
+   "refurb": 2019
+  },
+  "Queen Anne": {
+   "built": 2024,
+   "capacity": 2996,
+   "cc_rating": null,
+   "gt": 113000,
+   "line": "Cunard",
+   "refurb": null
+  },
+  "Queen Elizabeth": {
+   "built": 2010,
+   "capacity": 2081,
+   "cc_rating": null,
+   "gt": 90901,
+   "line": "Cunard",
+   "refurb": 2025
+  },
+  "Radiance of the Seas": {
+   "built": 2001,
+   "capacity": 2139,
+   "cc_rating": null,
+   "gt": 90090,
+   "line": "Royal Caribbean",
+   "refurb": 2016
+  },
+  "Star Princess": {
+   "built": 2025,
+   "capacity": 4300,
+   "cc_rating": null,
+   "gt": 178000,
+   "line": "Princess Cruises",
+   "refurb": null
+  },
+  "Volendam": {
+   "built": 1999,
+   "capacity": 1432,
+   "cc_rating": null,
+   "gt": 61214,
+   "line": "Holland America Line",
+   "refurb": 2019
+  },
+  "Zaandam": {
+   "built": 2000,
+   "capacity": 1432,
+   "cc_rating": null,
+   "gt": 61396,
+   "line": "Holland America Line",
+   "refurb": 2018
+  },
+  "Brilliance of the Seas": {
+   "built": 2002,
+   "capacity": 2142,
+   "cc_rating": null,
+   "gt": 90090,
+   "line": "Royal Caribbean",
+   "refurb": 2013
+  },
+  "Queen Mary 2": {
+   "built": 2003,
+   "capacity": 2691,
+   "cc_rating": null,
+   "gt": 149215,
+   "line": "Cunard",
+   "refurb": null
   }
  }
 }

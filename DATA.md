@@ -51,7 +51,7 @@ alerts (MATH.md §7).
 | File | What it is | Personal or universal |
 |---|---|---|
 | `port_costs.json` | Home airports + per-port ground config (see below) | **Mixed — substitute the home values** |
-| `ship_facts.json` | 108 ships: `{built, refurb, gt, capacity, cc_rating, line}` per ship | **Universal** — ship facts don't depend on the owner |
+| `ship_facts.json` | 136 ships: `{built, refurb, gt, capacity, cc_rating, line}` per ship | **Universal** — ship facts don't depend on the owner |
 | `blackouts.json` | `{blackouts: [], note: …}` — travel-blackout windows | **Personal, seeded EMPTY** — the owner fills in their own dates |
 | `schema.sql` | The exact SQLite DDL | Universal |
 

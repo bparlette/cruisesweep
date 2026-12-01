@@ -3,18 +3,18 @@
 > **What this is:** the complete handoff for **CruiseSweep**, the cruise
 > deal tracker Cherie built with her Muse on Dec 1, 2026. It comes
 > with the exact code, the exact math, the source-by-source access
-> notes, and the dashboard spec — everything in this repo.
-> An older, prose-only version of this prompt
+> notes, and the dashboard spec — everything in the `replication/`
+> folder. An older, prose-only version of this prompt
 > (`DAD-BUILD-PROMPT.md`) exists; **this package supersedes it** — the
 > old one described the system, this one ships it.
 >
-> **Dad: paste everything below the line into your Muse, with this
-> repo cloned and available to it.**
+> **Dad: paste everything below the line into your Muse, with the
+> `replication/` folder available to it.**
 
 ---
 
 Build me this cruise deal tracker **exactly** as specified in the
-accompanying package (this repo). Do not redesign it — the code,
+accompanying `replication/` package. Do not redesign it — the code,
 math, and rules in the package are the product. Your job is to install
 it, personalize the owner-specific values, verify it against the sanity
 case, and report back honestly.
@@ -46,16 +46,16 @@ values:
 
 - Workspace: `~/workspace/cruise-tracker/` with `scripts/`,
   `design-v2/`, `data/` subfolders.
-- Copy `code/sweep.py` → `scripts/sweep.py`,
-  `code/render.py` → `design-v2/render.py`,
-  `code/serve.py` → `scripts/serve.py`. Verify each copy
-  against the SHA-256 checksums in `MANIFEST.md`.
-- Seed `data/` with `data/port_costs.json` (after Step 0
+- Copy `replication/code/sweep.py` → `scripts/sweep.py`,
+  `replication/code/render.py` → `design-v2/render.py`,
+  `replication/code/serve.py` → `scripts/serve.py`. Verify each copy
+  against the SHA-256 checksums in `replication/MANIFEST.md`.
+- Seed `data/` with `replication/data/port_costs.json` (after Step 0
   edits), `ship_facts.json` (universal — use as-is), and
   `blackouts.json` (seed from my Step 0 answers; empty is fine).
 - The code is **Python 3 standard library only** — no pip installs.
   The one external tool is the flight search (Duffel) in Step 0.
-- Read `MATH.md` and `SOURCES.md` in full
+- Read `replication/MATH.md` and `replication/SOURCES.md` in full
   before the first run. They are normative: the threshold
   (≤ $150/person/day, taxes in, 2-person cabin), the East Coast rule,
   the door-to-door math, the alert rules, and the per-source access
@@ -87,6 +87,24 @@ cruise at $48/person/day — same $50 band, and longer wins. But a
 $48/day cruise still beats a $61/day cruise no matter how long the
 $61 one is, because bands come first.
 
+## How your thumbs teach it
+
+Every card on the dashboard has a thumbs-up and a thumbs-down button,
+and your votes live in **your own database, on your own machine** —
+the page is served by the tracker itself, so a tap saves
+automatically; there is no export or sync step in your setup. On
+every sweep the tracker re-learns your preference profile from all
+your votes, scoring each deal by cruise line, ship, departure port,
+destination, cabin type, trip length, and price band, so the board
+quietly reshapes itself around what you actually like.
+
+- 👎 **Thumbs down removes that cruise from the board for good** —
+  it vanishes the moment you tap and never resurfaces in any view
+  (tap thumbs-down again to undo), and it also pushes similar
+  cruises down in your learned profile.
+- 👍 **Thumbs up floats similar deals up** — liked cruises, and
+  cruises like them, rank higher in the learned-fit ordering.
+
 ## Step 2 — My own Vacations To Go account (never Cherie's)
 
 Vacations To Go is the tracker's biggest source and its login is
@@ -105,7 +123,7 @@ Vacations To Go is the tracker's biggest source and its login is
 - Run `python3 scripts/sweep.py`, then
   `python3 design-v2/render.py --out ~/workspace/cruise-tracker/dashboard.html`,
   and serve it with `python3 scripts/serve.py` (port 8931) or publish
-  it the way described in `UI.md`.
+  it the way described in `replication/UI.md`.
 - The first sweep is the **baseline**: it populates price history and
   must produce **no alerts**.
 - **Sanity case — your build is wrong if this doesn't check out**
@@ -117,7 +135,7 @@ Vacations To Go is the tracker's biggest source and its login is
   numbers for this sailing, find out why and tell me — don't paper
   over it. (Prices move; if the sailing has genuinely repriced or sold
   out since, show me the evidence from the actual pages.)
-- Set up the recurring job from `cron-body.md` (every 8
+- Set up the recurring job from `replication/cron-body.md` (every 8
   hours), with my email, my paths, and my name substituted. The alert
   rules in that body are part of the design: message me **only** on new
   ≤ $150 crossings, real drops, or watched-sailing alerts — otherwise

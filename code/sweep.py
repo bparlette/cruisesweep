@@ -66,6 +66,26 @@ UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
 THRESHOLD = 150.0        # $ pp/day, taxes incl.
 NEAR_MISS = 175.0        # potential-deals band ceiling
+# SHIP-AGE GATE (Cherie, Dec 1, 18:25 ET: "make the cut off 2015 for
+# everything"): a sailing is eligible for ANY surfaced output — deals,
+# potentials, cross-check notes, price-drop / crossing / watched
+# alerts — only if its ship was built in 2015+ OR renovated in 2015+
+# (effective year = max(built, refurb) from SHIP_FACTS; refurb unknown
+# -> judged on build year). No facts on file -> NOT eligible (age
+# unverified). This replaces the old 2006 cross-check-only gate and is
+# mirrored in design-v2/render.py — keep the two in step. Collection
+# is deliberately NOT gated: scraping keeps gathering every ship
+# (data is cheap); the gate lives in analysis and alerts only.
+SHIP_YEAR_CUTOFF = 2015
+
+def ship_effective_year(ship):
+    f = SHIP_FACTS.get(ship) or {}
+    years = [y for y in (f.get("built"), f.get("refurb")) if y]
+    return max(years) if years else None
+
+def ship_age_ok(ship):
+    y = ship_effective_year(ship)
+    return y is not None and y >= SHIP_YEAR_CUTOFF
 MAX_FLIGHT_SEARCHES = 8  # per sweep, surfaced fly-to deals only
 MAX_ITIN_FETCHES = 30    # itinerary detail pages per sweep
 
@@ -1169,10 +1189,17 @@ def analyze(conn, sweep_id, prev_sweep_id, facts, port_costs, blackouts, profile
 
     deals, potentials, near, blacked, watched_now = [], [], [], [], []
     quarantined = []
+    gated = []
     for skey, s in sailings.items():
         h = s["headline"]
         if h is None:
             quarantined.append(skey)
+            continue
+        # Ship-age gate (see SHIP_YEAR_CUTOFF): pre-2015 ships (built
+        # AND last renovated before 2015, or age unverified) surface
+        # nowhere — not in deals, potentials, or alerts.
+        if not ship_age_ok(h["ship"]):
+            gated.append(skey)
             continue
         # Itinerary inheritance: sibling records of the SAME sailing may
         # carry a fuller itinerary than the cheapest (headline) record
@@ -1216,16 +1243,13 @@ def analyze(conn, sweep_id, prev_sweep_id, facts, port_costs, blackouts, profile
             cur = by_source.get(r["source"])
             if cur is None or r["fare_pp"] < cur:
                 by_source[r["source"]] = r["fare_pp"]
-        # Cross-check scope (Cherie, Dec 1): the multi-source comparison
-        # is only spent on sailings at <= $150 pp/day whose ship was built
-        # in 2006+ or last refurbished in 2006+ (ship_facts). Refurb year
-        # unknown -> judged on build year; age data flagged unverified.
+        # Cross-check scope (Cherie, Dec 1, updated 18:25): the
+        # multi-source comparison is only spent on sailings at
+        # <= $150 pp/day whose ship passes the 2015 ship-age gate.
         _f = SHIP_FACTS.get(h["ship"]) or {}
-        _built, _refurb = _f.get("built"), _f.get("refurb")
-        h["age_unverified"] = _refurb is None
-        _age_ok = (_built is not None and _built >= 2006) or \
-                  (_refurb is not None and _refurb >= 2006)
-        h["cross_checked"] = bool(_age_ok and h["pp_day"] <= THRESHOLD
+        h["age_unverified"] = _f.get("refurb") is None
+        h["cross_checked"] = bool(ship_age_ok(h["ship"])
+                                  and h["pp_day"] <= THRESHOLD
                                   and len(by_source) > 1)
         # Divergence guard: if any cabin/nights group of this sailing is
         # priced >$100pp apart across sources, the card shows both prices
@@ -1289,6 +1313,7 @@ def analyze(conn, sweep_id, prev_sweep_id, facts, port_costs, blackouts, profile
         "blacked": blacked, "watched_now": watched_now, "prev": prev,
         "votes": votes, "watches": watches,
         "quarantined": quarantined, "suspect_count": len(suspect_now),
+        "gated": gated,
     }
 
 def compute_changes(conn, sweep_id, prev_sweep_id, analysis):
@@ -1309,6 +1334,9 @@ def compute_changes(conn, sweep_id, prev_sweep_id, analysis):
             continue
         if r["id"] in suspects:
             continue
+        # Ship-age gate: no crossing/drop alerts for pre-2015 ships.
+        if not ship_age_ok(r["ship"]):
+            continue
         pv = prev.get((r["deal_key"], r["source"], r["nights"]))
         if pv and pv["id"] in suspects:
             pv = None
@@ -1319,6 +1347,8 @@ def compute_changes(conn, sweep_id, prev_sweep_id, analysis):
     for wkey in analysis["watches"]:
         cur = next((r for r in rows if r["deal_key"] == wkey
                     and r["id"] not in suspects), None)
+        if cur is not None and not ship_age_ok(cur["ship"]):
+            continue  # ship-age gate: no watched alerts for pre-2015 ships
         pvs = [v for (dk, _src, _n), v in prev.items()
                if dk == wkey and v["id"] not in suspects
                and (cur is None or v["nights"] == cur["nights"])]

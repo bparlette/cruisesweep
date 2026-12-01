@@ -373,17 +373,36 @@ def _facts():
             _FACTS_CACHE = {}
     return _FACTS_CACHE
 
+# ------------------------------------------------------- ship-age gate --
+# SHIP-AGE GATE (Cherie, Dec 1, 18:25 ET: "make the cut off 2015 for
+# everything"): a sailing is eligible for ANY surface — the Top 100,
+# the All view, potentials/near-misses, cross-check notes, price-drop
+# and crossing alerts — only if its ship was built in 2015+ OR
+# renovated in 2015+ (effective year = max(built, refurb) from
+# ship_facts; refurb unknown -> judged on build year, flagged
+# unverified). A ship with no facts on file is NOT eligible — its age
+# cannot be verified. This replaces the old 2006 cross-check-only gate.
+# Collection is deliberately NOT gated: the sweep keeps gathering every
+# ship (data is cheap); the gate lives here in analysis/render/alerts.
+SHIP_YEAR_CUTOFF = 2015
+
+def ship_effective_year(ship):
+    f = _facts().get(ship) or {}
+    years = [y for y in (f.get("built"), f.get("refurb")) if y]
+    return max(years) if years else None
+
+def ship_age_ok(ship):
+    y = ship_effective_year(ship)
+    return y is not None and y >= SHIP_YEAR_CUTOFF
+
 def crosscheck_scope(h):
-    """Cherie's cross-check scope (Dec 1): a sailing earns the multi-source
-    cross-check only if its true price is <= $150 pp/day AND its ship was
-    built in 2006+ or last refurbished in 2006+ (ship_facts). Refurb year
-    unknown -> judged on build year; age data flagged unverified."""
+    """Cross-check scope (Cherie, Dec 1, updated 18:25): a sailing earns
+    the multi-source cross-check only if its true price is <= $150
+    pp/day AND its ship passes the 2015 ship-age gate."""
     f = _facts().get(h["ship"]) or {}
-    built, refurb = f.get("built"), f.get("refurb")
-    age_unverified = refurb is None
-    age_ok = (built is not None and built >= 2006) or \
-             (refurb is not None and refurb >= 2006)
-    return bool(age_ok and h["pp_day"] <= THRESHOLD), age_unverified
+    age_unverified = f.get("refurb") is None
+    return bool(ship_age_ok(h["ship"]) and h["pp_day"] <= THRESHOLD), \
+        age_unverified
 
 def size_band(cap):
     if not cap:
@@ -524,10 +543,18 @@ def analyze(conn, sweep_id, prev_sweep_id, blackouts, profile):
 
     deals, potentials, near, blacked, watched_now = [], [], [], [], []
     quarantined = []
+    gated = []
     for skey, s in sailings.items():
         h = s["headline"]
         if h is None:
             quarantined.append(skey)
+            continue
+        # Ship-age gate (see SHIP_YEAR_CUTOFF): sailings on ships built
+        # and last renovated before 2015 — or with no verified facts —
+        # appear on no surface. Collection still gathers them; only
+        # analysis/render/alerts are gated.
+        if not ship_age_ok(h["ship"]):
+            gated.append(skey)
             continue
         # Itinerary inheritance: sibling records of the SAME sailing may
         # carry a fuller itinerary than the cheapest (headline) record
@@ -630,7 +657,8 @@ def analyze(conn, sweep_id, prev_sweep_id, blackouts, profile):
     return {"deals": deals, "potentials": potentials, "near": near,
             "blacked": blacked, "watched_now": watched_now,
             "votes": votes, "watches": watches,
-            "quarantined": quarantined, "suspect_count": len(suspect_now)}
+            "quarantined": quarantined, "suspect_count": len(suspect_now),
+            "gated": gated}
 
 def attach_flights(conn, analysis, port_costs):
     """Read-only version of sweep.py's flight/d2d attach: uses flight rows
@@ -672,6 +700,49 @@ def attach_flights(conn, analysis, port_costs):
             flight and flight.get("status") == "ok") else None
         h["d2d_total"], h["d2d_lines"] = door_to_door(h, cfg, flight)
     return home_airports
+
+# ------------------------------------------------------------- Top 100 ----
+TOP_N = 100
+TOP_PER_GROUP = 3
+DRIVE_TIE_CREDIT = 5.0  # $/day of ranking edge given to drive-to sailings
+
+def rank_top_deals(deals):
+    """Top-100 ranking (Cherie, Dec 1: "why 3k cruises — get it to top
+    100 or something"). One-sentence version: deals are ranked by price
+    per day, drive-to-port sailings get a $5/day edge (there is no flight
+    to buy, so near-equal prices break toward the drive-to sailing), and
+    near-identical repeats — same ship, same route, same cabin class —
+    are trimmed to their 3 cheapest dates so a single cruise cannot fill
+    the list; the walk continues down the price order until 100 deals
+    are picked. Input deals are headline records, i.e. already built
+    from trusted (non-suspect) records only. Sets h["rank"] (1..100)
+    and h["top100"] on the winners; everyone else gets rank None.
+    Deterministic: ties fall through pp_day -> sail_date -> sailing_key.
+    """
+    def itin_sig(h):
+        return (h["dep_port"], h["nights"], tuple(h.get("ports") or []))
+
+    def rank_price(h):
+        return h["pp_day"] - (DRIVE_TIE_CREDIT if h.get("drive") else 0.0)
+
+    ordered = sorted(deals, key=lambda h: (rank_price(h), h["pp_day"],
+                                           h["sail_date"], h["sailing_key"]))
+    per_group = {}
+    rank = 0
+    for h in ordered:
+        if rank >= TOP_N:
+            break
+        g = (h["ship"], itin_sig(h), h["cabin"])
+        if per_group.get(g, 0) >= TOP_PER_GROUP:
+            continue
+        per_group[g] = per_group.get(g, 0) + 1
+        rank += 1
+        h["rank"] = rank
+        h["top100"] = True
+    for h in deals:
+        h.setdefault("rank", None)
+        h.setdefault("top100", False)
+    return rank
 
 # --------------------------------------------------------------------------
 # Deal dicts for the client-side renderer
@@ -781,6 +852,8 @@ def deal_dict(h, facts):
                     - dt.date.today()).days,
         "crossChecked": bool(h.get("cross_checked")),
         "ageUnverified": bool(h.get("age_unverified")),
+        "rank": h.get("rank"),
+        "top100": bool(h.get("top100")),
         "region": h["region"],
         "departurePort": h["dep_port"],
         "departureMode": "Drive-to" if h.get("drive") else "Fly-to",
@@ -1028,6 +1101,7 @@ __CHIPS__
               aria-label="Sort cruise deals"
               class="appearance-none h-9 pl-3.5 pr-9 rounded-full bg-white hover:bg-google-surfaceVariant/70 border border-google-outline text-xs font-semibold text-google-textPrimary cursor-pointer outline-none focus:border-google-blue transition-colors"
             >
+              <option value="rank">Sort: Top 100 Rank</option>
               <option value="best-value">Sort: Best Value</option>
               <option value="price-asc">Price: Low to High</option>
               <option value="fit-desc">Fit Score: Highest</option>
@@ -1104,7 +1178,7 @@ __CHIPS__
           <i data-lucide="ship" class="w-4 h-4"></i>
         </div>
         <div class="text-xs sm:text-sm text-google-textSecondary">
-          <span class="font-semibold text-google-textPrimary">East Coast sweep: __DEAL_COUNT__ sailings under $150/person/day</span>
+          <span class="font-semibold text-google-textPrimary">East Coast sweep: __DEAL_COUNT__ sailings under $150/person/day · ships built or renovated 2015+</span>
           <span class="hidden sm:inline"> · cheapest __CHEAPEST__/day · prices are per-person, double occupancy.</span>
         </div>
       </div>
@@ -1114,6 +1188,18 @@ __CHIPS__
           Taxes &amp; port fees incl.
         </span>
       </div>
+    </div>
+
+    <!-- View Toggle — Top 100 | All deals (Cherie, Dec 1: 3,366 deals is
+         impossible to filter through, so the page opens on a ranked
+         Top 100; All keeps the full sweep one tap away. Filters, search
+         and sort apply within whichever view is active.) -->
+    <div class="mb-5">
+      <div class="inline-flex items-center gap-1 p-1 rounded-full bg-white border border-google-outline shadow-m3-1" role="tablist" aria-label="Deal view">
+        <button class="viewbtn" data-view="top" role="tab">&#9733; Top 100</button>
+        <button class="viewbtn" data-view="all" role="tab">All __DEAL_COUNT__ deals</button>
+      </div>
+      <p id="viewNote" class="mt-2 text-xs text-google-textTertiary">Ships built or renovated 2015+ &middot; ranked by price per day &middot; near-identical repeats trimmed to 3 dates each.</p>
     </div>
 
     <!-- Deals Grid -->
@@ -1275,7 +1361,8 @@ APP_JS = """
       blacked: PAGE_DATA.blacked.map(d => Object.assign({}, d, { selectedCabin: d.baseCabin })),
       activeFilter: 'all',
       searchQuery: '',
-      sortBy: 'best-value',
+      view: 'top',
+      sortBy: 'rank',
       filters: { size: '', nights: '', soon: '', dest: '', line: '',
                  drive: false, balcony: false, liked: false, d2dMax: null }
     };
@@ -1678,6 +1765,7 @@ APP_JS = """
       const q = state.searchQuery.trim().toLowerCase();
       let filtered = state.deals.filter((deal) => {
         if (deal.vote === 'down') return false;
+        if (state.view === 'top' && !deal.top100) return false;
         const pricing = getDealPricing(deal);
         if (state.activeFilter.startsWith('region:') && deal.region !== state.activeFilter.slice(7)) return false;
         if (state.activeFilter === 'private-island' && !(deal.privateIslands || []).length) return false;
@@ -1713,6 +1801,12 @@ APP_JS = """
       });
 
       filtered.sort((a, b) => {
+        if (state.sortBy === 'rank') {
+          const ra = a.rank == null ? Infinity : a.rank;
+          const rb = b.rank == null ? Infinity : b.rank;
+          if (ra !== rb) return ra - rb;
+          return getDealPricing(a).perDay - getDealPricing(b).perDay;
+        }
         if (state.sortBy === 'best-value') {
           if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
           const scoreA = getEffectiveFit(a) * 15 - getDealPricing(a).perDay;
@@ -1838,6 +1932,20 @@ APP_JS = """
         btn.className = (on ? FCHIP_ON : FCHIP_OFF) + ' ftoggle' + (on ? ' active' : '');
       });
 
+      const VIEWBTN_OFF = 'px-4 py-1.5 rounded-full text-xs font-semibold text-google-textSecondary hover:bg-google-surfaceVariant transition-all cursor-pointer';
+      const VIEWBTN_ON = 'px-4 py-1.5 rounded-full text-xs font-semibold bg-google-blue text-white shadow-m3-1 transition-all cursor-pointer';
+      document.querySelectorAll('.viewbtn').forEach((btn) => {
+        const on = state.view === btn.getAttribute('data-view');
+        btn.className = (on ? VIEWBTN_ON : VIEWBTN_OFF) + ' viewbtn' + (on ? ' active' : '');
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      const viewNote = document.getElementById('viewNote');
+      if (viewNote) {
+        viewNote.textContent = state.view === 'top'
+          ? 'Ships built or renovated 2015+ · ranked by price per day · near-identical repeats trimmed to 3 dates each.'
+          : 'Every sailing under $150/person/day on a ship built or renovated 2015+, all dates — filters and search narrow the list.';
+      }
+
       const pinnedCount = allDeals().filter((d) => d.pinned && d.vote !== 'down').length;
       const allBadge = document.getElementById('count-all');
       if (allBadge) allBadge.textContent = state.deals.filter(d => d.vote !== 'down').length;
@@ -1850,7 +1958,14 @@ APP_JS = """
       }
 
       const visibleDeals = getFilteredAndSortedDeals();
-      resultsSummary.textContent = `Showing ${visibleDeals.length} ${visibleDeals.length === 1 ? 'itinerary' : 'itineraries'}`;
+      if (state.view === 'top') {
+        const topVisible = state.deals.filter(d => d.top100 && d.vote !== 'down').length;
+        resultsSummary.textContent = visibleDeals.length === topVisible
+          ? `Top ${topVisible} of ${state.deals.length} deals`
+          : `Showing ${visibleDeals.length} of Top ${topVisible} · ${state.deals.length} deals in All view`;
+      } else {
+        resultsSummary.textContent = `Showing ${visibleDeals.length} ${visibleDeals.length === 1 ? 'itinerary' : 'itineraries'}`;
+      }
 
       if (visibleDeals.length === 0) {
         dealsGrid.classList.add('hidden');
@@ -2035,6 +2150,22 @@ APP_JS = """
         renderApp();
       });
 
+      // View toggle: entering Top restores the rank sort (the view IS
+      // the ranking); entering All falls back to Best Value if the rank
+      // sort was active. Any other sort the user picks applies within
+      // whichever view is active.
+      document.querySelectorAll('.viewbtn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = btn.getAttribute('data-view');
+          if (state.view === v) return;
+          state.view = v;
+          if (v === 'top') state.sortBy = 'rank';
+          else if (state.sortBy === 'rank') state.sortBy = 'best-value';
+          document.getElementById('sortSelect').value = state.sortBy;
+          renderApp();
+        });
+      });
+
       if (pagerObserver) {
         const ds = document.getElementById('dealsSentinel');
         const ps = document.getElementById('potentialsSentinel');
@@ -2147,6 +2278,7 @@ def build(db_path, out_path):
 
     analysis = analyze(conn, sweep_id, prev_id, blackouts, profile)
     home_airports = attach_flights(conn, analysis, port_costs)
+    top_count = rank_top_deals(analysis["deals"])
     conn.close()
 
     data = {
@@ -2174,7 +2306,9 @@ def build(db_path, out_path):
     with open(out_path, "w") as f:
         f.write(page)
     return {"out": out_path, "sweep_id": sweep_id,
-            "deals": len(data["deals"]), "potentials": len(data["potentials"]),
+            "deals": len(data["deals"]), "top100": top_count,
+            "gated_out": len(analysis["gated"]),
+            "potentials": len(data["potentials"]),
             "near": len(data["near"]), "blacked": len(data["blacked"]),
             "suspect_records": analysis["suspect_count"],
             "quarantined_sailings": len(analysis["quarantined"]),
